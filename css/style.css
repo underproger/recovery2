@@ -1354,3 +1354,15 @@ main{overflow-x:clip}
   .contact__box .form{padding:24px 18px}
   .findus{margin-top:var(--pad)}
 }
+
+/* Стаття на внутрішніх сторінках — в одну колонку */
+.article--one{max-width:1040px}
+.article--one>:first-child{margin-top:0}
+
+/* Мобільний: липка шапка на всю ширину */
+@media (max-width:760px){
+  .topbar__inner{margin:0;height:64px;padding:0 10px 0 var(--pad);border-radius:0;box-shadow:0 1px 0 rgba(29,29,27,.06),0 14px 30px -24px rgba(29,29,27,.35)}
+  .topbar .icon-btn{width:46px;height:46px}
+  .toc{top:64px}
+}
+.article ul+p{margin-top:16px}
