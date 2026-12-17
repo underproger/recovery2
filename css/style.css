@@ -1343,3 +1343,7 @@ main{overflow-x:clip}
   .has-cursor .cursor-dot{box-shadow:0 0 0 1.5px rgba(250,248,244,.9)}
   .has-cursor .cursor{box-shadow:0 0 0 1px rgba(250,248,244,.35),inset 0 0 0 1px rgba(250,248,244,.25)}
 }
+
+/* Форма консультації йде після блоку з іншим фоном — потрібен верхній відступ */
+.section.consult{padding-top:clamp(56px,4.6vw,88px)}
+@media (max-width:760px){.section.consult{padding-top:56px}}
