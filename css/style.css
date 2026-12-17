@@ -1305,3 +1305,41 @@ main{overflow-x:clip}
 .page-hero{padding-bottom:clamp(36px,3.4vw,60px)}
 .footer{padding-top:clamp(56px,5.4vw,100px)}
 @media (max-width:760px){.page-hero{padding-bottom:40px}.footer{padding-top:52px}}
+
+/* Мобільне меню (бургер): один стовпчик, без накладань, прокрутка всередині */
+@media (max-width:900px){
+  .menu-overlay{display:flex;flex-direction:column;gap:0;padding:92px var(--pad) 36px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .menu-overlay__logo{top:22px;height:40px}
+  .menu-overlay__close{position:fixed;top:16px;right:var(--pad);width:52px;height:52px;z-index:2;background:var(--forest)}
+  .menu-overlay__acc{flex:none;align-self:stretch;max-height:none;overflow:visible;padding-right:0;border-top:1px solid var(--line-light)}
+  .acc__btn{gap:14px;padding:15px 0;font-size:clamp(24px,6.8vw,34px)}
+  .acc__n{flex:none;width:20px;font-size:11px;transform:translateY(-.8em)}
+  .acc__plus{width:34px;height:34px}
+  .acc__panel ul{padding:2px 0 18px 34px}
+  .acc__panel a{font-size:15.5px;padding:7px 0}
+  .menu-overlay__aside{flex:none;align-self:stretch;margin-top:34px;padding-top:28px;border-top:1px solid var(--line-light);display:grid;grid-template-columns:1fr 1fr;gap:24px 20px;opacity:1;transform:none}
+  .menu-overlay__aside>div:nth-child(3),.menu-overlay__aside>.lang{grid-column:1/-1}
+  .menu-overlay__aside .lang{justify-self:start}
+  .menu-overlay__aside a.big{font-size:22px;white-space:nowrap}
+  .messenger-row a{width:42px;height:42px}
+}
+@media (max-width:700px){.acc__panel ul{padding-left:34px}}
+@media (max-width:380px){.menu-overlay__aside{grid-template-columns:1fr}}
+
+/* Перший екран: більше повітря між «у Києві» і підзаголовком */
+@media (min-width:901px){.hero-lead{top:calc(466*var(--u))}}
+.menu-overlay__aside{border-top:0}
+@media (max-width:900px){.menu-overlay__aside{padding-top:0;margin-top:30px}}
+
+/* Кастомний курсор: системний ховаємо, щоб не було двох курсорів (крім полів вводу й карти) */
+@media (hover:hover) and (pointer:fine){
+  .has-cursor,.has-cursor *{cursor:none!important}
+  .has-cursor input:not([type="radio"]):not([type="checkbox"]),.has-cursor textarea{cursor:text!important}
+  .has-cursor select,.has-cursor iframe{cursor:auto!important}
+  .has-cursor .cursor{z-index:270}
+  .has-cursor .cursor-dot{z-index:271}
+}
+@media (hover:hover) and (pointer:fine){
+  .has-cursor .cursor-dot{box-shadow:0 0 0 1.5px rgba(250,248,244,.9)}
+  .has-cursor .cursor{box-shadow:0 0 0 1px rgba(250,248,244,.35),inset 0 0 0 1px rgba(250,248,244,.25)}
+}

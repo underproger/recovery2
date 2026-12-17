@@ -456,8 +456,8 @@
   gsap.to(heroBg, { yPercent: 14, ease: 'none', scrollTrigger: heroST });
   // yPercent, щоб не конфліктувати з «магнітом» і стартовою анімацією (вони керують x/y)
   gsap.to(['.cta', '.scroll-hint', '.scroll-line'], { yPercent: (i, el) => hero.offsetHeight * 0.14 / el.offsetHeight * 100, ease: 'none', scrollTrigger: { ...heroST, invalidateOnRefresh: true } });
-  gsap.to('.hero-title', { yPercent: -18, ease: 'none', scrollTrigger: heroST });
-  gsap.to(['.hero-lead', '.brand-mark', '.brand-caption'], { yPercent: (i, el) => -hero.offsetHeight * 0.06 / el.offsetHeight * 100, ease: 'none', scrollTrigger: { ...heroST, invalidateOnRefresh: true } });
+  // заголовок і підзаголовок рухаються разом (однаковий зсув у px), щоб текст не наїжджав на «у Києві»
+  gsap.to(['.hero-title', '.hero-lead', '.brand-mark', '.brand-caption'], { yPercent: (i, el) => -hero.offsetHeight * 0.06 / el.offsetHeight * 100, ease: 'none', scrollTrigger: { ...heroST, invalidateOnRefresh: true } });
   }
 
   /* --- Внутрішні сторінки: поява першого екрана --- */
@@ -599,6 +599,9 @@
     }, { passive: true });
     html.addEventListener('mouseleave', () => { shown = false; gsap.to([cur, dot], { autoAlpha: 0, duration: 0.3 }); });
     d.addEventListener('pointerover', (e) => {
+      // над полями вводу та картою показуємо лише системний курсор
+      const native = e.target.closest('input:not([type="radio"]):not([type="checkbox"]), textarea, select, iframe');
+      if (shown) gsap.to([cur, dot], { autoAlpha: native ? 0 : 1, duration: 0.2, overwrite: 'auto' });
       const lab = e.target.closest('[data-cursor]');
       const hov = e.target.closest('a, button, input, select, textarea, label, [data-slider]');
       cur.classList.toggle('is-label', !!lab);
