@@ -1347,3 +1347,10 @@ main{overflow-x:clip}
 /* Форма консультації йде після блоку з іншим фоном — потрібен верхній відступ */
 .section.consult{padding-top:clamp(56px,4.6vw,88px)}
 @media (max-width:760px){.section.consult{padding-top:56px}}
+
+/* Мобільний: зелений блок контактів на всю ширину екрана */
+@media (max-width:760px){
+  .contact__box{margin-inline:calc(-1*var(--pad));border-radius:0;padding:44px var(--pad) var(--pad)}
+  .contact__box .form{padding:24px 18px}
+  .findus{margin-top:var(--pad)}
+}
