@@ -156,9 +156,12 @@
     }
     const m = e.target.closest('[data-seo-more]');
     if (m) {
-      const body = $('[data-seo-body]');
-      const open = body.classList.toggle('is-open');
-      m.firstChild.textContent = open ? 'Згорнути' : 'Читати повністю';
+      const body = $('[data-seo-body]', m.closest('section') || d);
+      const open = !body.classList.contains('is-open');
+      body.classList.toggle('is-open', open);
+      body.style.maxHeight = open ? body.scrollHeight + 'px' : '';
+      m.setAttribute('aria-expanded', String(open));
+      m.firstChild.textContent = open ? (m.dataset.less || 'Згорнути') : (m.dataset.more || 'Читати повністю');
       if (window.ScrollTrigger) setTimeout(() => window.ScrollTrigger.refresh(), 850);
     }
   });

@@ -61,7 +61,8 @@ body::after{content:'';position:fixed;inset:0;z-index:150;pointer-events:none;op
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 
 .wrap{width:min(1760px,100% - 2*var(--pad));margin-inline:auto}
-.section{position:relative;padding-block:clamp(90px,11vw,180px)}
+:root{--S:clamp(56px,4.6vw,88px)}
+.section{position:relative;padding-block:var(--S)}
 
 /* Typography */
 .eyebrow{display:inline-flex;align-items:center;gap:14px;font-size:13px;line-height:1;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--olive-link)}
@@ -381,7 +382,6 @@ body::after{content:'';position:fixed;inset:0;z-index:150;pointer-events:none;op
 /* =========================================================
    SPACE (gallery)
    ========================================================= */
-.space{padding-top:0}
 .space__hero{position:relative;height:clamp(520px,92vh,900px);overflow:hidden;clip-path:inset(0 0 0 0 round 0)}
 .space__hero img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover}
 .space__hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,26,16,.15) 0%,rgba(20,26,16,.55) 100%)}
@@ -445,7 +445,6 @@ body::after{content:'';position:fixed;inset:0;z-index:150;pointer-events:none;op
 /* =========================================================
    CONTACT / FORM
    ========================================================= */
-.contact{padding-top:0}
 .contact__box{position:relative;border-radius:40px;background:linear-gradient(135deg,#6a8735 0%,#4f6724 60%,#3f531c 100%);color:var(--ivory);padding:clamp(36px,6vw,90px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,100px);overflow:hidden;isolation:isolate}
 .contact__box::before,.contact__box::after{content:'';position:absolute;z-index:-1;border-radius:50%;filter:blur(10px)}
 .contact__box::before{width:520px;height:520px;left:-160px;bottom:-260px;background:radial-gradient(circle,rgba(219,230,196,.35),rgba(219,230,196,0) 70%)}
@@ -860,7 +859,6 @@ body::after{content:'';position:fixed;inset:0;z-index:150;pointer-events:none;op
 .method--cta .method__art{color:#fff;margin-top:22px}
 
 /* --- Відкрита форма «Безкоштовна консультація» --- */
-.consult{padding-top:0}
 .consult__box{position:relative;display:grid;grid-template-columns:.8fr 1.1fr 1fr;gap:clamp(28px,4vw,64px);align-items:center;padding:clamp(28px,4vw,56px);border-radius:40px;background:var(--paper);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 50px 100px -60px rgba(29,29,27,.45);overflow:hidden;isolation:isolate}
 .consult__box::before{content:'';position:absolute;z-index:-1;width:620px;height:620px;left:-240px;bottom:-320px;border-radius:50%;background:radial-gradient(circle,rgba(185,201,154,.45),rgba(185,201,154,0) 70%)}
 .consult__media{position:relative;align-self:stretch;min-height:420px}
@@ -1052,8 +1050,6 @@ body::after{content:'';position:fixed;inset:0;z-index:150;pointer-events:none;op
 /* --- мобільний --- */
 @media (max-width:760px){
   body{font-size:15.5px}
-  .section{padding-block:64px}
-  .consult,.space,.contact{padding-top:0}
   .urgent{padding-block:0}
   .marquee-sec{padding:30px 0}
   .h2{margin-top:18px;font-size:clamp(34px,9.6vw,44px);line-height:1.02}
@@ -1287,9 +1283,6 @@ main{overflow-x:clip}
 
 /* Менші вертикальні відступи між блоками на десктопі/планшеті */
 @media (min-width:761px){
-  .section{padding-block:clamp(56px,4.6vw,88px)}
-  .consult,.space,.contact{padding-top:0}
-  .about{padding-top:clamp(32px,3.2vw,56px)}
   .methods .sec-head{margin-bottom:44px}
   .methods__progress{margin-top:40px}
   .urgent{padding-block:clamp(10px,1.6vw,24px) 0}
@@ -1344,9 +1337,6 @@ main{overflow-x:clip}
   .has-cursor .cursor{box-shadow:0 0 0 1px rgba(250,248,244,.35),inset 0 0 0 1px rgba(250,248,244,.25)}
 }
 
-/* Форма консультації йде після блоку з іншим фоном — потрібен верхній відступ */
-.section.consult{padding-top:clamp(56px,4.6vw,88px)}
-@media (max-width:760px){.section.consult{padding-top:56px}}
 
 /* Мобільний: зелений блок контактів на всю ширину екрана */
 @media (max-width:760px){
@@ -1384,3 +1374,24 @@ main{overflow-x:clip}
   .to-top{box-shadow:0 0 0 1px rgba(243,240,235,.28),0 12px 26px -12px rgba(0,0,0,.45)}
   .footer__bottom,.footer__legal{padding-right:72px}
 }
+
+/* =========================================================
+   ВІДСТУПИ МІЖ СЕКЦІЯМИ — єдина система
+   --S: відступ секції зверху й знизу.
+   Секції на однаковому світлому фоні поспіль — верхній відступ
+   наступної менший (0.45 S), без подвійної порожнечі.
+   Після кольорових секцій (методи, ціни, відгуки) і після градієнтного
+   блоку .why — повний відступ, бо фон змінюється.
+   ========================================================= */
+@media (max-width:760px){:root{--S:56px}}
+.section:not(.why,.methods,.prices,.reviews)+.section:not(.methods,.prices,.reviews),
+.marquee-sec+.section,
+.page-hero+.section{padding-top:calc(var(--S)*.45)}
+
+/* Стаття внизу внутрішніх сторінок: заголовок у 2 рядки, кнопка по нижньому краю, текст згорнуто */
+.art-head{align-items:end}
+.art-title{max-width:15em;font-size:clamp(32px,3.2vw,52px);line-height:1.04;text-wrap:balance}
+.art-head .btn{margin-bottom:.35em}
+.article--one.seo-text__body{max-height:340px}
+.seo-text__more[aria-expanded="true"] svg{transform:rotate(-90deg)}
+@media (max-width:760px){.art-title{font-size:32px}.article--one.seo-text__body{max-height:300px}}
