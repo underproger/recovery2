@@ -1395,3 +1395,16 @@ main{overflow-x:clip}
 .article--one.seo-text__body{max-height:340px}
 .seo-text__more[aria-expanded="true"] svg{transform:rotate(-90deg)}
 @media (max-width:760px){.art-title{font-size:32px}.article--one.seo-text__body{max-height:300px}}
+
+/* Десктоп: без бургера (повне меню видно); телефон зсунуто до правого краю, меню ширше */
+@media (min-width:1101px){
+  .hero .burger{display:none}
+  .hero .menu{width:calc(987*var(--u))}
+  .divider--3{left:calc(1395*var(--u))}
+  .phone-icon{left:calc(1443*var(--u))}
+  .phone-num{left:calc(1485.7*var(--u))}
+  .callback{left:calc(1486*var(--u))}
+}
+@media (min-width:1281px){.topbar .icon-btn{display:none}}
+/* Плаваюча шапка: трохи більший відступ зверху */
+@media (min-width:761px){.topbar__inner{margin-top:20px}}
