@@ -221,7 +221,7 @@
       const st = {
         row, group, dir: row.dataset.dir === '-1' ? -1 : 1,
         dur: parseFloat(getComputedStyle(row).getPropertyValue('--dur')) || 70,
-        pos: 0, w: 0, hold: 0, hover: false, down: false, moved: false, sx: 0, sl: 0, seen: true,
+        pos: 0, w: 0, hold: 0, hover: false, down: false, moved: false, sx: 0, sl: 0, seen: !('IntersectionObserver' in window),
       };
       const measure = () => { st.w = group.getBoundingClientRect().width; };
       const loop = () => {
@@ -262,7 +262,7 @@
     if (!reduce) {
       let last = performance.now();
       const tick = (now) => {
-        const dt = Math.min(64, now - last); last = now;
+        const dt = Math.max(0, Math.min(64, now - last)); last = now;
         rows.forEach((s) => {
           if (!s.seen || s.hover || s.down || now < s.hold || !s.w) return;
           s.pos += s.dir * (s.w / s.dur) * dt / 1000;
@@ -383,8 +383,19 @@
     const walk = (node) => {
       Array.from(node.childNodes).forEach((n) => {
         if (n.nodeType === 3) {
+          let text = n.textContent;
+          const prev = n.previousSibling;
+          const lead = text.match(/^[^\s]+/);
+          if (lead && prev && prev.nodeType === 1 && prev.tagName !== 'BR') {
+            // кома/крапка одразу після <em> — тримаємо разом зі словом
+            const nw = d.createElement('span'); nw.className = 'nw';
+            prev.replaceWith(nw); nw.appendChild(prev);
+            const w = d.createElement('span'); w.className = 'w'; w.textContent = lead[0];
+            nw.appendChild(w);
+            text = text.slice(lead[0].length);
+          }
           const frag = d.createDocumentFragment();
-          n.textContent.split(/(\s+)/).forEach((part) => {
+          text.split(/(\s+)/).forEach((part) => {
             if (!part) return;
             if (/^\s+$/.test(part)) { frag.appendChild(d.createTextNode(' ')); return; }
             const w = d.createElement('span'); w.className = 'w'; w.textContent = part;
@@ -455,6 +466,25 @@
     gsap.from($$('[data-ph]', ph), { autoAlpha: 0, y: 40, duration: 1.3, ease: 'expo.out', stagger: 0.08, delay: 0.1, clearProps: 'transform,opacity,visibility' });
   }
 
+  /* --- Методи: горизонтальний скрол із закріпленням (десктоп).
+     Створюється ДО всіх тригерів нижче по сторінці, щоб їхні позиції
+     враховували відстань закріплення (інакше анімації після блоку
+     спрацьовують завчасно, поза екраном). --- */
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 1024px)', () => {
+    const sec = $('[data-methods]'), track = $('[data-methods-track]'), bar = $('[data-methods-progress]');
+    if (!sec || !track) return;
+    const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
+    gsap.to(track, {
+      x: () => -dist(), ease: 'none',
+      scrollTrigger: {
+        trigger: '.methods__viewport', start: 'center center', end: () => '+=' + dist(),
+        pin: sec, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1,
+        onUpdate: (self) => { if (bar) gsap.set(bar, { scaleX: self.progress }); }
+      }
+    });
+  });
+
   /* --- Заголовки по словах --- */
   $$('[data-split]').forEach((el) => {
     const words = splitWords(el);
@@ -512,22 +542,6 @@
     gsap.fromTo(space, { clipPath: 'inset(10% 12% 10% 12% round 48px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none',
       scrollTrigger: { trigger: space, start: 'top 95%', end: 'top 10%', scrub: true } });
   }
-
-  /* --- Методи: горизонтальний скрол із закріпленням (десктоп) --- */
-  const mm = gsap.matchMedia();
-  mm.add('(min-width: 1024px)', () => {
-    const sec = $('[data-methods]'), track = $('[data-methods-track]'), bar = $('[data-methods-progress]');
-    if (!sec || !track) return;
-    const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
-    gsap.to(track, {
-      x: () => -dist(), ease: 'none',
-      scrollTrigger: {
-        trigger: '.methods__viewport', start: 'center center', end: () => '+=' + dist(),
-        pin: sec, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1,
-        onUpdate: (self) => { if (bar) gsap.set(bar, { scaleX: self.progress }); }
-      }
-    });
-  });
 
   /* --- Кроки: лінія прогресу та активні пункти --- */
   const steps = $('[data-steps]');
@@ -606,6 +620,7 @@
   }
 
   /* --- Перерахунок після завантаження шрифтів і зображень --- */
+  ScrollTrigger.sort();
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(() => ScrollTrigger.refresh());
   window.addEventListener('load', () => ScrollTrigger.refresh());
 })();
