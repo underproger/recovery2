@@ -972,3 +972,302 @@ body::after{content:'';position:fixed;inset:0;z-index:150;pointer-events:none;op
   .toc{top:76px}
 }
 @media (max-width:560px){.related__grid,.gallery{grid-template-columns:1fr}}
+
+/* =========================================================
+   V1.4 — правки верстки: відступи, планшет, мобільна версія
+   ========================================================= */
+.btn__ico{flex:none}
+.form .btn{height:auto;min-height:var(--h);white-space:normal;text-align:left;line-height:1.2;padding-block:9px}
+.field select{padding-right:46px;text-overflow:ellipsis}
+
+/* футер: без подвійного відступу після останньої секції; реквізити */
+.footer{margin-top:0}
+.footer__legal{margin-top:14px;font-size:12.5px;line-height:1.5;color:rgba(243,240,235,.42)}
+@media (min-width:901px){.footer__bottom,.footer__legal{padding-right:84px}}
+.contact__req{font-size:14px;color:rgba(243,240,235,.7)}
+
+/* ціни */
+.price-row sup,.prices__foot sup{font-size:.62em;color:var(--olive);margin-left:2px}
+.prices__foot{margin-top:24px;max-width:920px;font-size:14px;line-height:1.55;color:var(--muted)}
+.prices__foot+.prices__note{margin-top:10px}
+
+/* відгуки: стрічки з автопрокруткою, свайпом і перетягуванням (JS) */
+.g-js .g-track{animation:none}
+.g-js .g-row{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;padding:12px 0 28px;margin:-12px 0 -28px;cursor:grab;-webkit-overflow-scrolling:touch}
+.g-js .g-row::-webkit-scrollbar{display:none}
+.g-row.is-drag{cursor:grabbing}
+.g-row.is-drag .g-card{user-select:none;-webkit-user-select:none;pointer-events:none}
+.g-card{user-select:none;-webkit-user-select:none}
+
+/* свайп-слайдери (статті, галерея) — крапки */
+.swipe-dots{display:none;justify-content:center;gap:8px;margin-top:22px}
+.swipe-dots button{width:8px;height:8px;border-radius:999px;background:rgba(29,29,27,.2);transition:width .4s var(--ease),background .3s}
+.swipe-dots button.is-on{width:26px;background:var(--olive)}
+
+/* лайтбокс */
+[data-lightbox] img{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:260;display:grid;place-items:center;padding:70px 80px;background:rgba(20,26,16,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .3s}
+.lb.is-open{opacity:1}
+.lb[hidden]{display:none}
+.lb__fig{margin:0;display:grid;gap:12px;justify-items:center}
+.lb__fig img{max-width:min(1400px,100%);max-height:calc(100vh - 160px);width:auto;height:auto;border-radius:18px;box-shadow:0 40px 90px -40px rgba(0,0,0,.7);cursor:default}
+.lb__fig figcaption{font-size:14px;color:rgba(243,240,235,.75);text-align:center}
+.lb__close,.lb__nav{position:absolute;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:var(--ivory);box-shadow:inset 0 0 0 1px rgba(243,240,235,.3);transition:background .3s}
+.lb__close:hover,.lb__nav:hover{background:rgba(243,240,235,.12)}
+.lb__close svg,.lb__nav svg{width:22px;height:22px}
+.lb__close{right:20px;top:20px}
+.lb__prev{left:16px;top:50%;margin-top:-28px}
+.lb__next{right:16px;top:50%;margin-top:-28px}
+.lb--single .lb__nav{display:none}
+
+/* кнопки «Усі …» під картками на мобільному */
+.more-m{display:none}
+
+/* --- десктоп / ноутбук --- */
+@media (max-width:1280px){.utility__item[href*="#contacts"]{display:none}}
+.utility__claim{white-space:nowrap}
+@media (max-width:1100px){
+  .hero .menu,.divider--1{display:none}
+}
+
+/* --- планшет --- */
+@media (max-width:1023px){
+  .method{width:min(78vw,380px)}
+}
+@media (max-width:900px){
+  .reviews .sec-head{grid-template-columns:1fr}
+  .g-summary{justify-self:stretch;max-width:none}
+  .sec-head>.btn{justify-self:start}
+  .consult__box{grid-template-columns:minmax(0,1fr)}
+  .contact__box{grid-template-columns:minmax(0,1fr)}
+  .articles__grid{display:flex;grid-template-columns:none;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1*var(--pad));padding-inline:var(--pad);scroll-padding-inline:var(--pad);position:relative}
+  .articles__grid::-webkit-scrollbar{display:none}
+  .articles__grid>.post{flex:none;width:calc(50% - 8px);scroll-snap-align:start}
+  .swipe-dots{display:flex}
+  .swipe-dots[hidden]{display:none}
+}
+@media (min-width:1201px){.consult__box{grid-template-columns:.8fr minmax(0,1.1fr) minmax(0,1fr)}}
+@media (min-width:901px) and (max-width:1200px){.consult__box{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+
+/* --- мобільний --- */
+@media (max-width:760px){
+  body{font-size:15.5px}
+  .section{padding-block:64px}
+  .consult,.space,.contact{padding-top:0}
+  .urgent{padding-block:0 64px}
+  .marquee-sec{padding:30px 0}
+  .h2{margin-top:18px;font-size:clamp(34px,9.6vw,44px);line-height:1.02}
+  .sec-head{gap:18px;margin-bottom:32px}
+  .lead-text{font-size:16px}
+  .eyebrow{font-size:12px;gap:10px}
+  .eyebrow::before{width:24px}
+  .btn{--h:56px;font-size:15px;padding-left:24px;gap:12px}
+  .btn__ico{width:40px;height:40px}
+
+  /* про центр */
+  .statement{margin-top:26px;font-size:19px}
+  .about__actions{margin-top:30px;gap:12px}
+  .about__actions .btn{flex:1 1 auto;justify-content:space-between}
+  .about__media{padding-top:10px}
+  .stats{grid-template-columns:1fr 1fr;margin-top:48px}
+  .stat{padding:20px 12px 18px 0}
+  .stat:nth-child(odd){padding-right:16px;border-right:1px solid var(--line)}
+  .stat:nth-child(even){padding-left:16px}
+  .stat:nth-last-child(-n+2){border-bottom:0}
+  .stat__num{font-size:46px}
+  .stat p{margin-top:8px;font-size:13.5px;line-height:1.45}
+
+  /* напрями: номер і стрілка зверху, текст на всю ширину */
+  .dir__link{grid-template-columns:1fr auto;gap:6px 16px;padding:22px 0}
+  .dir__num{grid-column:1;grid-row:1;align-self:center;padding-left:0}
+  .dir__link>div{grid-column:1/-1;grid-row:2}
+  .dir__arrow{grid-column:2;grid-row:1;width:42px;height:42px}
+  .dir__arrow svg{width:18px;height:18px}
+  .dir__title{font-size:28px}
+  .dir:hover .dir__title,.dir:focus-within .dir__title{transform:none}
+  .dir__body p{padding-top:10px;font-size:15.5px}
+  .dir__tags{padding-top:14px}
+  .dir__tags span{font-size:12.5px;padding:6px 12px}
+
+  /* ознаки, формати, виклик */
+  .sign{padding:26px 22px 24px;gap:16px}
+  .sign__ico{width:52px;height:52px;border-radius:16px}
+  .sign li{font-size:15px}
+  .signs__cta{padding:22px;gap:16px}
+  .signs__cta p{font-size:16px}
+  .signs__cta .btn{width:100%;justify-content:space-between}
+  .formats__grid{gap:14px}
+  .fmt{padding:28px 22px;gap:14px}
+  .fmt__badge{right:18px;top:18px;font-size:11px}
+  .urgent__box{padding:32px 22px 26px;gap:28px}
+  .urgent__title{font-size:36px}
+  .urgent__actions .btn{width:100%;justify-content:space-between}
+
+  /* чому ми: компактна сітка 2 колонки */
+  .bento{grid-template-columns:1fr 1fr;grid-auto-rows:auto;gap:10px}
+  .card{padding:20px 18px}
+  .card--photo,.card--w6{grid-column:1/-1;grid-row:auto}
+  .card--w3{grid-column:span 1}
+  .card--photo{min-height:340px;padding:0}
+  .card--photo .card__cap{left:20px;right:20px;bottom:20px}
+  .card--photo .pill{left:20px;top:20px}
+  .card--photo h3{font-size:24px}
+  .card__ico{width:42px;height:42px;border-radius:13px;margin-bottom:18px}
+  .card__ico svg{width:21px;height:21px}
+  .card h3{font-size:17px}
+  .card p{font-size:13.5px;margin-top:8px}
+  .card--green .big{font-size:64px}
+  .card:hover{transform:none}
+
+  /* безкоштовна консультація */
+  .consult__box{padding:26px 18px 18px;border-radius:26px;gap:26px}
+  .consult__copy .h2{font-size:34px}
+  .consult__ticks{gap:8px 18px}
+  .form{padding:22px 18px;border-radius:22px;gap:14px}
+  .chips span{height:40px;padding:0 14px;font-size:14px}
+
+  /* методи */
+  .method{width:82vw;min-height:400px;padding:26px 24px}
+  .method h3{font-size:28px}
+  .method__art{width:96px;margin-top:22px}
+  .methods .sec-head{margin-bottom:32px}
+
+  /* кроки */
+  .steps{padding-left:62px}
+  .step__dot{left:-62px;width:46px;height:46px;font-size:13px}
+  .steps__line{left:22px}
+  .step{padding-bottom:34px}
+  .step h3{font-size:21px}
+  .step p{margin-top:8px;font-size:15px}
+  .process__aside .btn{margin-top:28px}
+
+  /* ціни */
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--pad)) 26px;padding:2px var(--pad)}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:none;height:46px;padding:0 20px;white-space:nowrap;font-size:15px}
+  .price-row{gap:16px;padding:18px 0}
+  .price-row span{font-size:16px;line-height:1.35}
+  .price-row b{font-size:17px}
+  .prices__foot{font-size:13px}
+
+  /* лікарі: 2 в ряд, квадратні фото */
+  .team__grid{grid-template-columns:1fr 1fr;gap:26px 12px}
+  .doc:nth-child(even){transform:none}
+  .doc__photo{aspect-ratio:1;border-radius:20px}
+  .doc__photo img.pic{object-position:50% 18%}
+  .doc__exp{left:10px;top:10px;font-size:11px;padding:5px 9px}
+  .doc__book{display:none}
+  .doc h3{margin-top:12px;font-size:16px;line-height:1.3}
+  .doc p.doc__role{font-size:12.5px;line-height:1.4}
+  .doc p.doc__txt{font-size:12.5px;line-height:1.5}
+
+  /* простір */
+  .space__hero{height:min(78svh,560px)}
+  .space__row{gap:26px;margin-top:44px}
+  .feature h3{margin-top:14px;font-size:19px}
+  .feature p{font-size:15px}
+  .space__pics{gap:12px;margin-top:36px}
+  .pic--tall{aspect-ratio:16/11}
+
+  /* відгуки */
+  .g-summary{padding:20px;gap:12px}
+  .g-summary .btn{flex:1 1 auto;justify-content:space-between}
+  .g-rows{gap:14px}
+  .g-card{width:min(80vw,320px);padding:20px 18px 18px}
+  .g-group{gap:14px;padding-right:14px}
+  .g-card:hover{transform:none}
+
+  /* FAQ */
+  .qa__q{padding:20px 0;font-size:17.5px;gap:16px}
+  .qa__plus{width:40px;height:40px}
+  .qa__a p{padding-bottom:22px;font-size:15.5px}
+  .faq__aside .link-arrow{margin-top:22px}
+
+  /* статті: свайп по одній картці */
+  .articles__grid>.post{width:82%}
+  .post h3{font-size:19px}
+
+  /* SEO-текст */
+  .seo-text__body p{font-size:15.5px}
+
+  /* контакти */
+  .contact__box{padding:30px 20px 20px;border-radius:26px;gap:30px}
+  .contact__box .h2{font-size:36px}
+  .contact__list{margin-top:30px;gap:20px}
+  .findus{gap:12px;margin-top:12px}
+  .findus__photo,.findus__map{min-height:220px}
+  .findus__info{padding:24px 22px}
+  .findus__info .btn{width:100%;justify-content:space-between}
+
+  /* «Усі …» під картками */
+  .sec-head__more{display:none}
+  .more-m{display:block;margin-top:28px}
+  .more-m .btn{width:100%;justify-content:space-between}
+
+  /* футер */
+  .footer{padding-top:56px}
+  .footer__top{gap:30px 20px}
+  .footer__word{margin-top:48px}
+  .footer__bottom{flex-direction:column;gap:8px;margin-top:26px}
+  .footer li a{font-size:14px}
+
+  /* внутрішні сторінки */
+  .page-hero{padding:24px 0 56px}
+  .page-title{margin-top:20px;font-size:clamp(40px,11.4vw,54px)}
+  .page-lead{margin-top:20px;font-size:16.5px}
+  .page-hero__price{margin-top:22px}
+  .page-hero__price b{font-size:24px}
+  .page-hero__actions{margin-top:26px}
+  .page-hero__actions .btn{flex:1 1 auto;justify-content:space-between}
+  .page-hero .badge-rotate{right:-8px;top:12px;width:104px;height:104px}
+  .page-hero__card{padding:12px 16px;bottom:24px}
+  .facts{margin-top:40px}
+  .fact{padding:18px 12px 16px 0}
+  .fact:nth-child(odd){padding-right:16px;border-right:1px solid var(--line)}
+  .fact:nth-child(even){padding-left:16px}
+  .fact:nth-last-child(-n+2){border-bottom:0}
+  .fact b{font-size:34px}
+  .fact span{font-size:13.5px}
+  .incl__grid{gap:10px}
+  .incl{padding:20px 18px;gap:14px}
+  .incl__ico{width:44px;height:44px;border-radius:14px}
+  .incl__ico svg{width:22px;height:22px}
+  .incl h3{font-size:17.5px}
+  .incl p{font-size:14px}
+  .incl:hover{transform:none}
+  .warn{padding:18px;gap:12px;font-size:15px}
+  .gallery{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1*var(--pad));padding-inline:var(--pad);scroll-padding-inline:var(--pad);position:relative}
+  .gallery::-webkit-scrollbar{display:none}
+  .gallery .pic{flex:none;width:78%;aspect-ratio:4/5;scroll-snap-align:start}
+  .related__grid{grid-template-columns:1fr 1fr;gap:10px}
+  .rel{padding:18px;gap:12px}
+  .rel .mega__ico{width:42px;height:42px;border-radius:13px}
+  .rel .mega__ico svg{width:20px;height:20px}
+  .rel b{font-size:16px}
+  .rel small{font-size:13px}
+  .article h2{font-size:24px;margin-top:26px}
+  .article p,.article li{font-size:15.5px}
+  .toc a{height:38px;padding:0 14px;font-size:13.5px}
+  .lb{padding:60px 12px}
+  .lb__nav{top:auto;bottom:16px;margin-top:0}
+  .lb__prev{left:calc(50% - 66px)}
+  .lb__next{right:calc(50% - 66px)}
+}
+@media (max-width:380px){
+  .bento{grid-template-columns:1fr}
+  .card--w3{grid-column:1/-1}
+  .team__grid{gap:22px 10px}
+  .doc p.doc__txt{display:none}
+  .related__grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.g-js .g-row{padding-inline:var(--pad)}}
+@media (min-width:761px) and (max-width:900px){
+  .card--w3{grid-column:span 6}
+  .space__row{grid-template-columns:repeat(3,1fr)}
+  .space__pics{grid-template-columns:1fr 1fr}
+  .pic--tall{aspect-ratio:auto}
+  .findus{grid-template-columns:1fr 1fr}
+  .findus__info{grid-column:1/-1}
+  .signs__grid{grid-template-columns:1fr 1fr}
+}
+main{overflow-x:clip}

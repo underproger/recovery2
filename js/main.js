@@ -212,6 +212,151 @@
     if (form) setTimeout(() => form.elements.phone.focus({ preventScroll: true }), 1500);
   }));
 
+  /* ---------- Відгуки: безкінечні стрічки — автопрокрутка, свайп, перетягування ---------- */
+  const gRows = $$('.g-row');
+  if (gRows.length) {
+    html.classList.add('g-js');
+    const rows = gRows.map((row) => {
+      const group = $('.g-group', row);
+      const st = {
+        row, group, dir: row.dataset.dir === '-1' ? -1 : 1,
+        dur: parseFloat(getComputedStyle(row).getPropertyValue('--dur')) || 70,
+        pos: 0, w: 0, hold: 0, hover: false, down: false, moved: false, sx: 0, sl: 0, seen: true,
+      };
+      const measure = () => { st.w = group.getBoundingClientRect().width; };
+      const loop = () => {
+        if (!st.w || reduce) return;
+        if (row.scrollLeft >= st.w) row.scrollLeft -= st.w;
+        else if (row.scrollLeft <= 0) row.scrollLeft += st.w;
+      };
+      st.measure = measure;
+      measure();
+      st.pos = st.dir < 0 && !reduce ? st.w : 0;
+      row.scrollLeft = st.pos;
+      const pause = (ms) => { st.hold = performance.now() + ms; };
+      row.addEventListener('mouseenter', () => { st.hover = true; });
+      row.addEventListener('mouseleave', () => { st.hover = false; });
+      row.addEventListener('touchstart', () => pause(2500), { passive: true });
+      row.addEventListener('touchmove', () => pause(2500), { passive: true });
+      row.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) pause(2000); }, { passive: true });
+      row.addEventListener('scroll', () => { if (performance.now() < st.hold || st.down) { loop(); st.pos = row.scrollLeft; } }, { passive: true });
+      row.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        st.down = true; st.moved = false; st.sx = e.clientX; st.sl = row.scrollLeft;
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (!st.down) return;
+        const dx = e.clientX - st.sx;
+        if (!st.moved && Math.abs(dx) > 4) { st.moved = true; row.classList.add('is-drag'); }
+        if (st.moved) { row.scrollLeft = st.sl - dx; loop(); st.pos = row.scrollLeft; }
+      });
+      window.addEventListener('pointerup', () => {
+        if (!st.down) return;
+        st.down = false; row.classList.remove('is-drag'); pause(1200);
+      });
+      if ('IntersectionObserver' in window) new IntersectionObserver(([en]) => { st.seen = en.isIntersecting; }).observe(row);
+      return st;
+    });
+    let rz = 0;
+    window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => rows.forEach(s => { s.measure(); s.pos = s.row.scrollLeft; }), 150); });
+    if (!reduce) {
+      let last = performance.now();
+      const tick = (now) => {
+        const dt = Math.min(64, now - last); last = now;
+        rows.forEach((s) => {
+          if (!s.seen || s.hover || s.down || now < s.hold || !s.w) return;
+          s.pos += s.dir * (s.w / s.dur) * dt / 1000;
+          if (s.pos >= s.w) s.pos -= s.w; else if (s.pos < 0) s.pos += s.w;
+          s.row.scrollLeft = s.pos;
+        });
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+  }
+
+  /* ---------- Свайп-слайдери на мобільному: крапки ---------- */
+  $$('[data-swipe]').forEach((box) => {
+    const items = Array.from(box.children);
+    if (items.length < 2) return;
+    const dots = d.createElement('div');
+    dots.className = 'swipe-dots';
+    dots.setAttribute('aria-hidden', 'true');
+    const btns = items.map((it, i) => {
+      const b = d.createElement('button');
+      b.type = 'button'; b.tabIndex = -1;
+      b.addEventListener('click', () => box.scrollTo({ left: it.offsetLeft - items[0].offsetLeft, behavior: reduce ? 'auto' : 'smooth' }));
+      dots.appendChild(b); return b;
+    });
+    box.after(dots);
+    const update = () => {
+      const scrollable = box.scrollWidth > box.clientWidth + 4;
+      dots.hidden = !scrollable;
+      if (!scrollable) return;
+      const step = items[1].offsetLeft - items[0].offsetLeft || 1;
+      let i = Math.round(box.scrollLeft / step);
+      if (box.scrollLeft + box.clientWidth >= box.scrollWidth - 4) i = items.length - 1;
+      btns.forEach((b, k) => b.classList.toggle('is-on', k === i));
+    };
+    box.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+
+  /* ---------- Лайтбокс для фото ---------- */
+  const lbGroups = $$('[data-lightbox]');
+  if (lbGroups.length) {
+    const lb = d.createElement('div');
+    lb.className = 'lb'; lb.hidden = true;
+    lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Перегляд фото');
+    lb.innerHTML = '<button class="lb__close" type="button" aria-label="Закрити"><svg aria-hidden="true"><use href="#i-close"/></svg></button>'
+      + '<button class="lb__nav lb__prev" type="button" aria-label="Попереднє фото"><svg aria-hidden="true"><use href="#i-arrow-left"/></svg></button>'
+      + '<figure class="lb__fig"><img alt=""><figcaption></figcaption></figure>'
+      + '<button class="lb__nav lb__next" type="button" aria-label="Наступне фото"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>';
+    d.body.appendChild(lb);
+    const lbImg = $('img', lb), lbCap = $('figcaption', lb);
+    let list = [], idx = 0, back = null;
+    const show = (i) => {
+      idx = (i + list.length) % list.length;
+      const im = list[idx];
+      lbImg.src = im.currentSrc || im.src; lbImg.alt = im.alt || '';
+      lbCap.textContent = im.alt || '';
+    };
+    const lbClose = () => {
+      lb.classList.remove('is-open');
+      setTimeout(() => { lb.hidden = true; }, 250);
+      if (lenis) lenis.start(); else html.style.overflow = '';
+      if (back) back.focus({ preventScroll: true });
+    };
+    const lbOpen = (group, im) => {
+      list = $$('img', group); back = im;
+      lb.classList.toggle('lb--single', list.length < 2);
+      show(list.indexOf(im));
+      lb.hidden = false; requestAnimationFrame(() => lb.classList.add('is-open'));
+      if (lenis) lenis.stop(); else html.style.overflow = 'hidden';
+      $('.lb__close', lb).focus();
+    };
+    lbGroups.forEach((g) => $$('img', g).forEach((im) => {
+      im.tabIndex = 0; im.setAttribute('role', 'button');
+      im.setAttribute('aria-label', 'Збільшити фото' + (im.alt ? ': ' + im.alt : ''));
+      im.addEventListener('click', () => lbOpen(g, im));
+      im.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); lbOpen(g, im); } });
+    }));
+    $('.lb__close', lb).addEventListener('click', lbClose);
+    $('.lb__prev', lb).addEventListener('click', () => show(idx - 1));
+    $('.lb__next', lb).addEventListener('click', () => show(idx + 1));
+    lb.addEventListener('click', (e) => { if (e.target === lb) lbClose(); });
+    d.addEventListener('keydown', (e) => {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') lbClose();
+      if (e.key === 'ArrowRight') show(idx + 1);
+      if (e.key === 'ArrowLeft') show(idx - 1);
+    });
+    let tx = 0;
+    lb.addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1)); }, { passive: true });
+  }
+
   /* =========================================================
      АНІМАЦІЇ
      ========================================================= */
